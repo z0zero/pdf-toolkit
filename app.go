@@ -75,7 +75,7 @@ func (a *App) AddPaths(paths []string) []FileInfo {
 			fi.Error = "not a PDF file"
 		default:
 			fi.Size = st.Size()
-			n, err := a.qpdf.NPages(a.ctx, p)
+			n, err := a.qpdf.NPages(a.ctx, p, "")
 			if err != nil {
 				fi.Error = err.Error()
 			} else {

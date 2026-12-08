@@ -15,7 +15,7 @@ func TestNPages(t *testing.T) {
 	cases := map[string]int{"a4-portrait.pdf": 3, "big.pdf": 200, "text2000.pdf": 2000}
 	for name, want := range cases {
 		t.Run(name, func(t *testing.T) {
-			got, err := r.NPages(context.Background(), testenv.Fixture(t, "pages", name))
+			got, err := r.NPages(context.Background(), testenv.Fixture(t, "pages", name), "")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28,7 +28,7 @@ func TestNPages(t *testing.T) {
 
 func TestEncryptedNeedsPassword(t *testing.T) {
 	r := qpdf.Runner{Bin: testenv.Qpdf(t)}
-	_, err := r.NPages(context.Background(), testenv.Fixture(t, "pages", "enc-user-qpdf-aes256.pdf"))
+	_, err := r.NPages(context.Background(), testenv.Fixture(t, "pages", "enc-user-qpdf-aes256.pdf"), "")
 	if !errors.Is(err, qpdf.ErrPassword) {
 		t.Fatalf("want ErrPassword, got %v", err)
 	}
@@ -36,7 +36,7 @@ func TestEncryptedNeedsPassword(t *testing.T) {
 
 func TestMissingFile(t *testing.T) {
 	r := qpdf.Runner{Bin: testenv.Qpdf(t)}
-	if _, err := r.NPages(context.Background(), `C:\does\not\exist.pdf`); err == nil {
+	if _, err := r.NPages(context.Background(), `C:\does\not\exist.pdf`, ""); err == nil {
 		t.Fatal("want error")
 	}
 }
