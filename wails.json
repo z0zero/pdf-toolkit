@@ -8,7 +8,7 @@
   "frontend:dev:serverUrl": "auto",
   "info": {
     "productName": "PDF Toolkit",
-    "productVersion": "0.0.1",
+    "productVersion": "1.0.0",
     "companyName": "-",
     "copyright": "-",
     "comments": "local-only"
