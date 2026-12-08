@@ -2,7 +2,7 @@
 // CDP clicks "Add PDFs...", then plain Win32 messages from PowerShell (WM_SETTEXT + IDOK; no focus/keyboard needed)
 // fills the dialog's file-name box with two quoted paths and invokes "Open".
 //
-//   node e2e/dialog.mjs <dev-build.exe> <fixture-dir>     (dev build: wails build -tags pdftk_dev)
+//   node e2e/dialog.mjs <dev-build.exe> [<fixture-dir>]   (dev build: wails build -tags pdftk_dev)
 import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -11,13 +11,13 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
 const exe = resolve(process.argv[2]);
-const fx = resolve(process.argv[3]);
+const fx = resolve(process.argv[3] ?? process.env.PDFTK_FIXTURES ?? "../testdata/fixtures");
 const port = 9333 + Math.floor(Math.random() * 500);
 // throw-away WebView2 profile inside the project (git-ignored), removed again in `finally`
 const profileRoot = join(dirname(fileURLToPath(import.meta.url)), ".profile");
 mkdirSync(profileRoot, { recursive: true });
 const profile = mkdtempSync(join(profileRoot, "p-"));
-const files = ["a4-portrait.pdf", "landscape.pdf"].map((f) => join(fx, f));
+const files = ["a4-portrait.pdf", "landscape.pdf"].map((f) => join(fx, "pages", f));
 
 const app = spawn(exe, [], {
   env: {

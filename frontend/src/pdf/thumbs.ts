@@ -6,8 +6,6 @@ import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
-export type OpenMode = "transport" | "range" | "fetch" | "base64";
-
 const COMMON = {
   cMapUrl: "/pdfjs/cmaps/",
   cMapPacked: true,
@@ -48,40 +46,15 @@ class FileRangeTransport extends pdfjs.PDFDataRangeTransport {
   }
 }
 
-export interface OpenArgs {
-  id: string;
-  size: number;
-  mode?: OpenMode;
-  /** benchmark only: returns the whole file as base64 */
-  readBase64?: (id: string) => Promise<string>;
-}
-
-export async function openPdf({ id, size, mode = "transport", readBase64 }: OpenArgs): Promise<pdfjs.PDFDocumentProxy> {
-  const url = `/pdf/${id}`;
-  switch (mode) {
-    case "transport":
-      return pdfjs.getDocument({
-        ...COMMON,
-        range: new FileRangeTransport(url, size),
-        rangeChunkSize: CHUNK,
-        disableAutoFetch: true,
-        disableStream: true,
-      }).promise;
-    case "range": // pdf.js built-in: first request is an un-ranged GET
-      return pdfjs.getDocument({ ...COMMON, url, rangeChunkSize: CHUNK, disableAutoFetch: true, disableStream: true })
-        .promise;
-    case "fetch": {
-      const data = await (await fetch(url)).arrayBuffer();
-      return pdfjs.getDocument({ ...COMMON, data }).promise;
-    }
-    case "base64": {
-      const b64 = await readBase64!(id);
-      const bin = atob(b64);
-      const data = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
-      return pdfjs.getDocument({ ...COMMON, data }).promise;
-    }
-  }
+/** Opens /pdf/<id> through the range transport (never a whole-file request). */
+export function openPdf(id: string, size: number): Promise<pdfjs.PDFDocumentProxy> {
+  return pdfjs.getDocument({
+    ...COMMON,
+    range: new FileRangeTransport(`/pdf/${id}`, size),
+    rangeChunkSize: CHUNK,
+    disableAutoFetch: true,
+    disableStream: true,
+  }).promise;
 }
 
 /** Renders one page to a JPEG blob URL of `widthPx` device pixels. */

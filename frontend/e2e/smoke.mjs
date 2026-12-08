@@ -1,10 +1,10 @@
 // End-to-end smoke test against the REAL app (Go + WebView2), driven with Playwright over CDP.
 // No browser download: playwright-core only attaches to the app's own WebView2.
 //
-//   node e2e/smoke.mjs <app.exe> <fixture-dir>
+//   node e2e/smoke.mjs [<dev-build.exe> [<fixture-dir>]]   (defaults: ../build/bin/pdftoolkit-dev.exe, ../testdata/fixtures)
 //
 // Requires the dev build (wails build -tags pdftk_dev): only it honours PDFTK_WEBVIEW2_ARGS / PDFTK_DEV_*.
-// PDFTK_QPDF must point at qpdf.exe unless qpdf\ sits next to the exe.
+// qpdf: PDFTK_QPDF, else <repo root>/qpdf/qpdf.exe (scripts/fetch-qpdf.ps1).
 // Files are injected with PDFTK_DEV_FILES (the native dialog cannot be driven by CDP);
 // a real OS-level drop is simulated with CDP Input.dispatchDragEvent.
 import { spawn, execFileSync } from "node:child_process";
@@ -16,14 +16,14 @@ import { createServer } from "node:http";
 import { chromium } from "playwright-core";
 
 const exe = resolve(process.argv[2] ?? "../build/bin/pdftoolkit-dev.exe");
-const fx = resolve(process.argv[3] ?? process.env.PDFTK_FIXTURES ?? ".");
+const fx = resolve(process.argv[3] ?? process.env.PDFTK_FIXTURES ?? "../testdata/fixtures");
 const port = 9333 + Math.floor(Math.random() * 500);
 // throw-away WebView2 profile inside the project (git-ignored), removed again in `finally`
 const profileRoot = join(dirname(fileURLToPath(import.meta.url)), ".profile");
 mkdirSync(profileRoot, { recursive: true });
 const profile = mkdtempSync(join(profileRoot, "p-"));
-const big = join(fx, "big.pdf");
-const small = join(fx, "a4-portrait.pdf");
+const big = join(fx, "pages", "big.pdf");
+const small = join(fx, "pages", "a4-portrait.pdf");
 
 const app = spawn(exe, [], {
   env: {

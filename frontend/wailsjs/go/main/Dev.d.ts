@@ -6,6 +6,4 @@ export function Config():Promise<main.DevConfig>;
 
 export function GoMem():Promise<Record<string, number>>;
 
-export function ReadBase64(arg1:string):Promise<string>;
-
 export function Report(arg1:string,arg2:Record<string, any>):Promise<void>;

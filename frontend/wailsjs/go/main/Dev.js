@@ -10,10 +10,6 @@ export function GoMem() {
   return window['go']['main']['Dev']['GoMem']();
 }
 
-export function ReadBase64(arg1) {
-  return window['go']['main']['Dev']['ReadBase64'](arg1);
-}
-
 export function Report(arg1, arg2) {
   return window['go']['main']['Dev']['Report'](arg1, arg2);
 }

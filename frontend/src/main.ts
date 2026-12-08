@@ -1,11 +1,11 @@
 import { AddPaths, OpenPDFs } from "../wailsjs/go/main/App";
-import { Config, GoMem, ReadBase64, Report } from "../wailsjs/go/main/Dev";
+import { Config, GoMem, Report } from "../wailsjs/go/main/Dev";
 import { main as models } from "../wailsjs/go/models";
 import { OnFileDrop } from "../wailsjs/runtime/runtime";
-import { type OpenMode, openPdf, ThumbGrid } from "./pdf/thumbs";
+import { openPdf, ThumbGrid } from "./pdf/thumbs";
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
-const TITLES: Record<string, string> = { merge: "Merge PDF", compress: "Compress PDF", orient: "PDF Orientation" };
+const TITLES: Record<string, string> = { merge: "Merge PDF", compress: "Compress PDF", rotate: "Rotate PDF" };
 
 const status = (s: string) => ($("#status").textContent = s);
 let grid: ThumbGrid | undefined;
@@ -23,7 +23,7 @@ for (const tab of document.querySelectorAll<HTMLButtonElement>("[role=tab]")) {
 }
 
 // --- file intake: dialog, drag-and-drop, dev injection ------------------------
-async function addFiles(infos: models.FileInfo[], mode: OpenMode = "transport"): Promise<void> {
+async function addFiles(infos: models.FileInfo[]): Promise<void> {
   const list = $("#files");
   for (const f of infos) {
     const li = document.createElement("li");
@@ -38,9 +38,9 @@ async function addFiles(infos: models.FileInfo[], mode: OpenMode = "transport"):
   }
   const first = infos.find((f) => !f.error);
   if (!first) return;
-  // Spike: thumbnails for the first valid file only.
+  // Skeleton: thumbnails for the first valid file only (the tool views arrive in M3).
   grid?.destroy();
-  const doc = await openPdf({ id: first.id, size: first.size, mode, readBase64: ReadBase64 });
+  const doc = await openPdf(first.id, first.size);
   grid = new ThumbGrid($("#grid"), doc, 228, $("main"));
   grid.onRendered = (n) => status(`${n}/${first.pages} thumbnails`);
   grid.mount(first.pages);
@@ -61,9 +61,9 @@ OnFileDrop((_x, _y, paths) => {
 }, false);
 
 // --- dev / e2e / bench hooks (inert without PDFTK_DEV_* env) --------------------
+// PDFTK_DEV_BENCH=transport[+all]: thumbnail timings for tools/bench (M4 performance run).
 async function bench(mode: string, info: models.FileInfo): Promise<void> {
   const all = mode.endsWith("+all");
-  const openMode = mode.replace("+all", "") as OpenMode;
   const t0 = performance.now();
   const marks: Record<string, number> = {};
   const done = new Promise<void>((resolve) => {
@@ -81,7 +81,7 @@ async function bench(mode: string, info: models.FileInfo): Promise<void> {
       }
     }, 4);
   });
-  await addFiles([info], openMode);
+  await addFiles([info]);
   marks.docOpenMs = performance.now() - t0;
   await done;
   const mem = (performance as any).memory;

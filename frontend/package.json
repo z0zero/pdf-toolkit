@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node scripts/copy-pdfjs.mjs && vite",
     "build": "node scripts/copy-pdfjs.mjs && tsc && vite build",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "node e2e/smoke.mjs"
   },
