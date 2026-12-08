@@ -1,6 +1,7 @@
 // pdf.js thumbnails, fully local: worker + CMaps + standard fonts + wasm decoders are
-// served by the Wails asset server. pdf.js 6.5 contains no eval/new Function at all
-// (the old `isEvalSupported` option no longer exists), so the CSP has no 'unsafe-eval'.
+// served by the Wails asset server. pdf.js 6.5 contains no eval/new Function at all,
+// so the CSP has no 'unsafe-eval'. Pages are drawn to a canvas only: no text layer and
+// no annotation layer, so nothing from inside a PDF ever becomes HTML or a link.
 import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
@@ -18,6 +19,8 @@ const COMMON = {
 
 /** Range chunk: Wails buffers every response in Go memory, so keep single responses small. */
 const CHUNK = 256 * 1024;
+/** Thumbnail width in device pixels (cells are about 130 CSS px wide). */
+const WIDTH = 264;
 
 /**
  * Reads byte ranges of /pdf/<id> on demand. Unlike pdf.js' built-in url loading this
@@ -46,23 +49,95 @@ class FileRangeTransport extends pdfjs.PDFDataRangeTransport {
   }
 }
 
-/** Opens /pdf/<id> through the range transport (never a whole-file request). */
-export function openPdf(id: string, size: number): Promise<pdfjs.PDFDocumentProxy> {
-  return pdfjs.getDocument({
+interface Source {
+  size: number;
+  password: string;
+  task?: pdfjs.PDFDocumentLoadingTask;
+  urls: Map<number, string>; // page -> blob URL
+}
+
+interface Job {
+  id: string;
+  page: number;
+  wanted: () => boolean;
+  resolve: (url: string | null) => void;
+}
+
+const sources = new Map<string, Source>();
+const queue: Job[] = [];
+let busy = false;
+
+/** Makes file `id` available for thumbnails. */
+export function register(id: string, size: number, password: string): void {
+  sources.set(id, { size, password, urls: new Map() });
+}
+
+/** Frees the document and every thumbnail of file `id`. */
+export function release(id: string): void {
+  const s = sources.get(id);
+  if (!s) return;
+  sources.delete(id);
+  for (const u of s.urls.values()) URL.revokeObjectURL(u);
+  void s.task?.destroy();
+}
+
+/**
+ * Resolves with the blob URL of a page thumbnail, or null when it was no longer wanted
+ * (scrolled away, file removed) or could not be drawn. One page is rendered at a time,
+ * most recently requested first.
+ */
+export function thumb(id: string, page: number, wanted: () => boolean): Promise<string | null> {
+  const hit = sources.get(id)?.urls.get(page);
+  if (hit) return Promise.resolve(hit);
+  return new Promise((resolve) => {
+    queue.push({ id, page, wanted, resolve });
+    void pump();
+  });
+}
+
+async function pump(): Promise<void> {
+  if (busy) return;
+  busy = true;
+  try {
+    for (let job = queue.pop(); job; job = queue.pop()) {
+      const src = sources.get(job.id);
+      if (!src || !job.wanted()) {
+        job.resolve(null);
+        continue;
+      }
+      try {
+        const url = src.urls.get(job.page) ?? (await render(src, job.id, job.page));
+        if (sources.get(job.id) === src) {
+          src.urls.set(job.page, url);
+          job.resolve(url);
+        } else {
+          URL.revokeObjectURL(url); // released while rendering
+          job.resolve(null);
+        }
+      } catch (e) {
+        console.error("thumbnail", job.id, job.page, e);
+        job.resolve(null);
+      }
+    }
+  } finally {
+    busy = false;
+  }
+}
+
+async function render(src: Source, id: string, pageNo: number): Promise<string> {
+  src.task ??= pdfjs.getDocument({
     ...COMMON,
-    range: new FileRangeTransport(`/pdf/${id}`, size),
+    range: new FileRangeTransport(`/pdf/${id}`, src.size),
     rangeChunkSize: CHUNK,
     disableAutoFetch: true,
     disableStream: true,
-  }).promise;
-}
-
-/** Renders one page to a JPEG blob URL of `widthPx` device pixels. */
-export async function renderThumb(doc: pdfjs.PDFDocumentProxy, pageNo: number, widthPx: number): Promise<string> {
+    password: src.password,
+  });
+  const doc = await src.task.promise;
   const page = await doc.getPage(pageNo);
   try {
     const base = page.getViewport({ scale: 1 });
-    const viewport = page.getViewport({ scale: widthPx / base.width });
+    const viewport = page.getViewport({ scale: WIDTH / Math.max(base.width, base.height) });
     const canvas = document.createElement("canvas");
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
@@ -74,103 +149,5 @@ export async function renderThumb(doc: pdfjs.PDFDocumentProxy, pageNo: number, w
     return URL.createObjectURL(blob);
   } finally {
     page.cleanup();
-  }
-}
-
-/**
- * Lazy thumbnail grid: one placeholder per page, rendered when it comes near the
- * viewport (IntersectionObserver), strictly one render at a time, nearest-first.
- */
-export class ThumbGrid {
-  rendered = 0;
-  onRendered?: (count: number) => void;
-  #queue: HTMLElement[] = [];
-  #busy = false;
-  #io: IntersectionObserver;
-  #urls: string[] = [];
-
-  constructor(
-    private root: HTMLElement,
-    private doc: pdfjs.PDFDocumentProxy,
-    private widthPx = 228,
-    scrollRoot: HTMLElement | null = null,
-  ) {
-    this.#io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const el = e.target as HTMLElement;
-          if (e.isIntersecting && !el.dataset.state) {
-            el.dataset.state = "queued";
-            this.#queue.push(el);
-          } else if (!e.isIntersecting && el.dataset.state === "queued") {
-            delete el.dataset.state; // scrolled past before its turn: drop it
-            this.#queue = this.#queue.filter((q) => q !== el);
-          }
-        }
-        void this.#pump();
-      },
-      { root: scrollRoot, rootMargin: "300px 0px" },
-    );
-  }
-
-  mount(pages: number): void {
-    const frag = document.createDocumentFragment();
-    for (let p = 1; p <= pages; p++) {
-      const el = document.createElement("div");
-      el.className = "thumb";
-      el.dataset.page = String(p);
-      const ph = document.createElement("span");
-      ph.className = "ph";
-      el.append(ph, String(p));
-      frag.append(el);
-    }
-    this.root.replaceChildren(frag);
-    for (const el of this.root.children) this.#io.observe(el);
-  }
-
-  /** Benchmark helper: queue every page regardless of visibility. */
-  renderAll(): void {
-    for (const el of this.root.children as HTMLCollectionOf<HTMLElement>) {
-      if (!el.dataset.state) {
-        el.dataset.state = "queued";
-        this.#queue.push(el);
-      }
-    }
-    void this.#pump();
-  }
-
-  async #pump(): Promise<void> {
-    if (this.#busy) return;
-    this.#busy = true;
-    try {
-      for (let el = this.#queue.shift(); el; el = this.#queue.shift()) {
-        el.dataset.state = "rendering";
-        try {
-          const url = await renderThumb(this.doc, Number(el.dataset.page), this.widthPx);
-          this.#urls.push(url);
-          const img = new Image();
-          img.src = url;
-          img.alt = `page ${el.dataset.page}`;
-          el.firstElementChild!.replaceWith(img);
-          el.dataset.state = "done";
-          this.#io.unobserve(el);
-          this.rendered++;
-          this.onRendered?.(this.rendered);
-        } catch (e) {
-          el.dataset.state = "error";
-          console.error("thumb", el.dataset.page, e);
-        }
-      }
-    } finally {
-      this.#busy = false;
-    }
-  }
-
-  destroy(): void {
-    this.#io.disconnect();
-    this.#queue = [];
-    for (const u of this.#urls) URL.revokeObjectURL(u);
-    this.root.replaceChildren();
-    void this.doc.loadingTask.destroy();
   }
 }

@@ -6,10 +6,54 @@ export function AddPaths(arg1) {
   return window['go']['main']['App']['AddPaths'](arg1);
 }
 
+export function Cancel() {
+  return window['go']['main']['App']['Cancel']();
+}
+
+export function Compress(arg1, arg2, arg3) {
+  return window['go']['main']['App']['Compress'](arg1, arg2, arg3);
+}
+
+export function Forget(arg1) {
+  return window['go']['main']['App']['Forget'](arg1);
+}
+
+export function Health() {
+  return window['go']['main']['App']['Health']();
+}
+
+export function Merge(arg1, arg2) {
+  return window['go']['main']['App']['Merge'](arg1, arg2);
+}
+
 export function OpenPDFs() {
   return window['go']['main']['App']['OpenPDFs']();
 }
 
+export function OutputIn(arg1, arg2, arg3) {
+  return window['go']['main']['App']['OutputIn'](arg1, arg2, arg3);
+}
+
+export function PickFolder() {
+  return window['go']['main']['App']['PickFolder']();
+}
+
+export function PickSavePath(arg1) {
+  return window['go']['main']['App']['PickSavePath'](arg1);
+}
+
+export function Reveal(arg1) {
+  return window['go']['main']['App']['Reveal'](arg1);
+}
+
+export function Rotate(arg1, arg2, arg3) {
+  return window['go']['main']['App']['Rotate'](arg1, arg2, arg3);
+}
+
 export function ServeHTTP(arg1, arg2) {
   return window['go']['main']['App']['ServeHTTP'](arg1, arg2);
+}
+
+export function Unlock(arg1, arg2) {
+  return window['go']['main']['App']['Unlock'](arg1, arg2);
 }

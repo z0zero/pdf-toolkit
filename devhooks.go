@@ -7,6 +7,7 @@ package main
 //   PDFTK_DEV_REPORT  file to write JSON reports to (startup timings, bench results)
 //   PDFTK_DEV_FILES   ';'-separated PDF paths injected at UI start (e2e: replaces dialog/drop)
 //   PDFTK_DEV_BENCH   "transport" or "transport+all": time thumbnails of the first injected file (toolsench)
+//   PDFTK_DEV_OUT     folder that replaces the save / folder dialogs (e2e)
 //   PDFTK_DEV_QUIT_MS quit this many ms after a report was written
 //   PDFTK_USERDATA    WebView2 user data folder override (see main.go)
 //   PDFTK_QPDF        qpdf.exe override (default: <repo root>\qpdf\qpdf.exe, see qpdf.LocateDev)
@@ -16,6 +17,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -89,6 +91,19 @@ type Dev struct {
 
 // devEnv reads a dev-only environment override.
 func devEnv(name string) string { return os.Getenv(name) }
+
+// devPick replaces the native save / folder dialogs in e2e runs: with PDFTK_DEV_OUT set,
+// outputs go to that folder without a dialog.
+func devPick(kind, name string) (string, bool) {
+	dir := os.Getenv("PDFTK_DEV_OUT")
+	if dir == "" {
+		return "", false
+	}
+	if kind == "folder" {
+		return dir, true
+	}
+	return filepath.Join(dir, name), true
+}
 
 // locateQpdf: PDFTK_QPDF, else <repo root>\qpdf\qpdf.exe, else next to the exe.
 func locateQpdf() (string, error) { return qpdf.LocateDev() }

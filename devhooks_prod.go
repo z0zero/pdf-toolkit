@@ -15,10 +15,11 @@ import (
 
 const profileSuffix = ""
 
-func devMark(string)                {}
-func devCountRequest(*http.Request) {}
-func devEnv(string) string          { return "" }
-func locateQpdf() (string, error)   { return qpdf.Locate() }
+func devMark(string)                        {}
+func devCountRequest(*http.Request)         {}
+func devEnv(string) string                  { return "" }
+func locateQpdf() (string, error)           { return qpdf.Locate() }
+func devPick(string, string) (string, bool) { return "", false }
 
 type Dev struct {
 	ctx context.Context

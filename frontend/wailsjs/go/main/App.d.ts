@@ -5,6 +5,28 @@ import {http} from '../models';
 
 export function AddPaths(arg1:Array<string>):Promise<Array<main.FileInfo>>;
 
+export function Cancel():Promise<void>;
+
+export function Compress(arg1:string,arg2:string,arg3:string):Promise<main.Result>;
+
+export function Forget(arg1:Array<string>):Promise<void>;
+
+export function Health():Promise<string>;
+
+export function Merge(arg1:Array<main.PageRef>,arg2:string):Promise<main.Result>;
+
 export function OpenPDFs():Promise<Array<main.FileInfo>>;
 
+export function OutputIn(arg1:string,arg2:string,arg3:string):Promise<string>;
+
+export function PickFolder():Promise<string>;
+
+export function PickSavePath(arg1:string):Promise<string>;
+
+export function Reveal(arg1:string):Promise<void>;
+
+export function Rotate(arg1:string,arg2:Array<main.PageRef>,arg3:string):Promise<main.Result>;
+
 export function ServeHTTP(arg1:http.ResponseWriter,arg2:http.Request):Promise<void>;
+
+export function Unlock(arg1:string,arg2:string):Promise<main.FileInfo>;
