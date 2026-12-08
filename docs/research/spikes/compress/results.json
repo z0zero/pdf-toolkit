@@ -1,0 +1,3194 @@
+[
+ {
+  "fixture": "text",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 99739,
+  "outSize": 63554,
+  "ratio": 0.6372,
+  "initMs": 800,
+  "runMs": 74,
+  "maxRssMB": 71,
+  "outPath": "out/text.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 6122400,
+  "outSize": 6120270,
+  "ratio": 0.9997,
+  "initMs": 430,
+  "runMs": 47,
+  "maxRssMB": 83,
+  "outPath": "out/photos.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 7374953,
+  "outSize": 7373345,
+  "ratio": 0.9998,
+  "initMs": 476,
+  "runMs": 36,
+  "maxRssMB": 86,
+  "outPath": "out/png.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 12462628,
+  "outSize": 12460639,
+  "ratio": 0.9998,
+  "initMs": 523,
+  "runMs": 50,
+  "maxRssMB": 101,
+  "outPath": "out/scan.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 1414927,
+  "outSize": 1400330,
+  "ratio": 0.9897,
+  "initMs": 574,
+  "runMs": 51,
+  "maxRssMB": 73,
+  "outPath": "out/mixed.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 263169,
+  "outSize": 263169,
+  "ratio": 1,
+  "initMs": 673,
+  "runMs": 44,
+  "maxRssMB": 70,
+  "outPath": "out/optimized.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "pdflib-orig",
+  "variant": "objstm",
+  "inSize": 5253277,
+  "outSize": 5251090,
+  "ratio": 0.9996,
+  "initMs": 442,
+  "runMs": 41,
+  "maxRssMB": 82,
+  "outPath": "out/edge.pdflib-orig.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 99739,
+  "outSize": 97892,
+  "ratio": 0.9815,
+  "initMs": 1148,
+  "runMs": 74,
+  "maxRssMB": 75,
+  "outPath": "out/text.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 6122400,
+  "outSize": 6121459,
+  "ratio": 0.9998,
+  "initMs": 907,
+  "runMs": 36,
+  "maxRssMB": 90,
+  "outPath": "out/photos.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 7374953,
+  "outSize": 7374134,
+  "ratio": 0.9999,
+  "initMs": 2123,
+  "runMs": 66,
+  "maxRssMB": 96,
+  "outPath": "out/png.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 12462628,
+  "outSize": 12462077,
+  "ratio": 1,
+  "initMs": 907,
+  "runMs": 53,
+  "maxRssMB": 107,
+  "outPath": "out/scan.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 1414927,
+  "outSize": 1413591,
+  "ratio": 0.9991,
+  "initMs": 1145,
+  "runMs": 39,
+  "maxRssMB": 78,
+  "outPath": "out/mixed.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 263169,
+  "outSize": 272325,
+  "ratio": 1.0348,
+  "initMs": 1309,
+  "runMs": 47,
+  "maxRssMB": 76,
+  "outPath": "out/optimized.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "pdflib-cantoo",
+  "variant": "objstm",
+  "inSize": 5253277,
+  "outSize": 5252090,
+  "ratio": 0.9998,
+  "initMs": 848,
+  "runMs": 44,
+  "maxRssMB": 89,
+  "outPath": "out/edge.pdflib-cantoo.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 99739,
+  "outSize": 97892,
+  "ratio": 0.9815,
+  "initMs": 1370,
+  "runMs": 226,
+  "maxRssMB": 95,
+  "outPath": "out/text.imgpass.low.pdf",
+  "log": "{\"images\":0,\"recompressed\":0,\"downsampled\":0,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":0,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 6122400,
+  "outSize": 473677,
+  "ratio": 0.0774,
+  "initMs": 1007,
+  "runMs": 2493,
+  "maxRssMB": 253,
+  "outPath": "out/photos.imgpass.low.pdf",
+  "log": "{\"images\":6,\"recompressed\":6,\"downsampled\":6,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":5647765,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    51.2,
+    51.82,
+    52.01,
+    51.89
+   ],
+   "psnr96min": 51.2,
+   "psnr200": [
+    48.69,
+    49.16,
+    49.38,
+    49.46
+   ],
+   "psnr200min": 48.69
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 7374953,
+  "outSize": 1590473,
+  "ratio": 0.2157,
+  "initMs": 1616,
+  "runMs": 662,
+  "maxRssMB": 160,
+  "outPath": "out/png.imgpass.low.pdf",
+  "log": "{\"images\":5,\"recompressed\":1,\"downsampled\":1,\"skipped\":{\"lineart-kept\":3,\"decode-array\":1},\"reflated\":0,\"bytesSavedImages\":5783658,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    49
+   ],
+   "psnr96min": 49,
+   "psnr200": [
+    99,
+    99,
+    99,
+    46.14
+   ],
+   "psnr200min": 46.14
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 12462628,
+  "outSize": 6355402,
+  "ratio": 0.51,
+  "initMs": 918,
+  "runMs": 11265,
+  "maxRssMB": 356,
+  "outPath": "out/scan.imgpass.low.pdf",
+  "log": "{\"images\":8,\"recompressed\":8,\"downsampled\":8,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":6106667,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    28.01,
+    28.07,
+    28,
+    28
+   ],
+   "psnr96min": 28,
+   "psnr200": [
+    24.14,
+    24.17,
+    24.12,
+    24.11
+   ],
+   "psnr200min": 24.11
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 1414927,
+  "outSize": 275124,
+  "ratio": 0.1944,
+  "initMs": 1922,
+  "runMs": 1384,
+  "maxRssMB": 219,
+  "outPath": "out/mixed.imgpass.low.pdf",
+  "log": "{\"images\":4,\"recompressed\":2,\"downsampled\":2,\"skipped\":{\"lineart-kept\":1,\"decode-array\":1},\"reflated\":0,\"bytesSavedImages\":1138463,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    53.43,
+    52.92,
+    99,
+    53.43
+   ],
+   "psnr96min": 52.92,
+   "psnr200": [
+    56.03,
+    52.65,
+    99,
+    56.03
+   ],
+   "psnr200min": 52.65
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 263169,
+  "outSize": 263169,
+  "ratio": 1,
+  "initMs": 2053,
+  "runMs": 1104,
+  "maxRssMB": 110,
+  "outPath": "out/optimized.imgpass.low.pdf",
+  "log": "{\"images\":8,\"recompressed\":0,\"downsampled\":0,\"skipped\":{\"no-gain\":8},\"reflated\":0,\"bytesSavedImages\":0,\"noGain\":true}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "imgpass",
+  "variant": "low",
+  "inSize": 5253277,
+  "outSize": 3599121,
+  "ratio": 0.6851,
+  "initMs": 1251,
+  "runMs": 776,
+  "maxRssMB": 137,
+  "outPath": "out/edge.imgpass.low.pdf",
+  "log": "{\"images\":9,\"recompressed\":3,\"downsampled\":1,\"skipped\":{\"cs-/DeviceCMYK\":1,\"cs-/Indexed\":1,\"bpc-1\":1,\"imagemask\":1,\"decode-array\":1,\"bpc-16\":1},\"reflated\":0,\"bytesSavedImages\":1652883,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    51.24,
+    47.85
+   ],
+   "psnr96min": 47.85,
+   "psnr200": [
+    99,
+    99,
+    47.43,
+    46.67
+   ],
+   "psnr200min": 46.67
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 99739,
+  "outSize": 97892,
+  "ratio": 0.9815,
+  "initMs": 2067,
+  "runMs": 201,
+  "maxRssMB": 105,
+  "outPath": "out/text.imgpass.rec.pdf",
+  "log": "{\"images\":0,\"recompressed\":0,\"downsampled\":0,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":0,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 6122400,
+  "outSize": 166814,
+  "ratio": 0.0272,
+  "initMs": 945,
+  "runMs": 1840,
+  "maxRssMB": 235,
+  "outPath": "out/photos.imgpass.rec.pdf",
+  "log": "{\"images\":6,\"recompressed\":6,\"downsampled\":6,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":5954616,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    46.9,
+    47.16,
+    47.42,
+    47.19
+   ],
+   "psnr96min": 46.9,
+   "psnr200": [
+    44.26,
+    44.69,
+    44.87,
+    44.83
+   ],
+   "psnr200min": 44.26
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 7374953,
+  "outSize": 1513835,
+  "ratio": 0.2053,
+  "initMs": 1179,
+  "runMs": 630,
+  "maxRssMB": 163,
+  "outPath": "out/png.imgpass.rec.pdf",
+  "log": "{\"images\":5,\"recompressed\":1,\"downsampled\":1,\"skipped\":{\"lineart-kept\":3,\"decode-array\":1},\"reflated\":0,\"bytesSavedImages\":5860294,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    46.81
+   ],
+   "psnr96min": 46.81,
+   "psnr200": [
+    99,
+    99,
+    99,
+    43.99
+   ],
+   "psnr200min": 43.99
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 12462628,
+  "outSize": 2653977,
+  "ratio": 0.213,
+  "initMs": 1684,
+  "runMs": 7820,
+  "maxRssMB": 324,
+  "outPath": "out/scan.imgpass.rec.pdf",
+  "log": "{\"images\":8,\"recompressed\":8,\"downsampled\":8,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":9808092,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    36.76,
+    36.78,
+    36.79,
+    36.82
+   ],
+   "psnr96min": 36.76,
+   "psnr200": [
+    26.78,
+    26.8,
+    26.79,
+    26.78
+   ],
+   "psnr200min": 26.78
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 1414927,
+  "outSize": 143738,
+  "ratio": 0.1016,
+  "initMs": 1826,
+  "runMs": 963,
+  "maxRssMB": 186,
+  "outPath": "out/mixed.imgpass.rec.pdf",
+  "log": "{\"images\":4,\"recompressed\":2,\"downsampled\":2,\"skipped\":{\"lineart-kept\":1,\"decode-array\":1},\"reflated\":0,\"bytesSavedImages\":1269846,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    49.44,
+    50.26,
+    99,
+    49.44
+   ],
+   "psnr96min": 49.44,
+   "psnr200": [
+    53.7,
+    47.72,
+    99,
+    53.7
+   ],
+   "psnr200min": 47.72
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 263169,
+  "outSize": 263169,
+  "ratio": 1,
+  "initMs": 1618,
+  "runMs": 948,
+  "maxRssMB": 120,
+  "outPath": "out/optimized.imgpass.rec.pdf",
+  "log": "{\"images\":8,\"recompressed\":0,\"downsampled\":0,\"skipped\":{\"no-gain\":8},\"reflated\":0,\"bytesSavedImages\":0,\"noGain\":true}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "imgpass",
+  "variant": "rec",
+  "inSize": 5253277,
+  "outSize": 3434410,
+  "ratio": 0.6538,
+  "initMs": 1314,
+  "runMs": 640,
+  "maxRssMB": 144,
+  "outPath": "out/edge.imgpass.rec.pdf",
+  "log": "{\"images\":9,\"recompressed\":3,\"downsampled\":3,\"skipped\":{\"cs-/DeviceCMYK\":1,\"cs-/Indexed\":1,\"bpc-1\":1,\"imagemask\":1,\"decode-array\":1,\"bpc-16\":1},\"reflated\":0,\"bytesSavedImages\":1817589,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    44.71,
+    45.25
+   ],
+   "psnr96min": 44.71,
+   "psnr200": [
+    99,
+    99,
+    42.07,
+    42.84
+   ],
+   "psnr200min": 42.07
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 99739,
+  "outSize": 97892,
+  "ratio": 0.9815,
+  "initMs": 874,
+  "runMs": 157,
+  "maxRssMB": 97,
+  "outPath": "out/text.imgpass.strong.pdf",
+  "log": "{\"images\":0,\"recompressed\":0,\"downsampled\":0,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":0,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 6122400,
+  "outSize": 74490,
+  "ratio": 0.0122,
+  "initMs": 829,
+  "runMs": 1515,
+  "maxRssMB": 261,
+  "outPath": "out/photos.imgpass.strong.pdf",
+  "log": "{\"images\":6,\"recompressed\":6,\"downsampled\":6,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":6046936,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    42.17,
+    42.24,
+    42.58,
+    42.43
+   ],
+   "psnr96min": 42.17,
+   "psnr200": [
+    40.19,
+    40.7,
+    40.79,
+    40.72
+   ],
+   "psnr200min": 40.19
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 7374953,
+  "outSize": 317385,
+  "ratio": 0.043,
+  "initMs": 990,
+  "runMs": 1032,
+  "maxRssMB": 172,
+  "outPath": "out/png.imgpass.strong.pdf",
+  "log": "{\"images\":5,\"recompressed\":4,\"downsampled\":4,\"skipped\":{\"decode-array\":1},\"reflated\":0,\"bytesSavedImages\":7056734,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    32.98,
+    32.99,
+    41.25,
+    42.03
+   ],
+   "psnr96min": 32.98,
+   "psnr200": [
+    25.18,
+    25.2,
+    35.02,
+    40.48
+   ],
+   "psnr200min": 25.18
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 12462628,
+  "outSize": 1036662,
+  "ratio": 0.0832,
+  "initMs": 1292,
+  "runMs": 3368,
+  "maxRssMB": 261,
+  "outPath": "out/scan.imgpass.strong.pdf",
+  "log": "{\"images\":8,\"recompressed\":8,\"downsampled\":8,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":11425401,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    24.92,
+    24.92,
+    24.9,
+    24.9
+   ],
+   "psnr96min": 24.9,
+   "psnr200": [
+    19.46,
+    19.47,
+    19.42,
+    19.41
+   ],
+   "psnr200min": 19.41
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 1414927,
+  "outSize": 90869,
+  "ratio": 0.0642,
+  "initMs": 1112,
+  "runMs": 571,
+  "maxRssMB": 177,
+  "outPath": "out/mixed.imgpass.strong.pdf",
+  "log": "{\"images\":4,\"recompressed\":3,\"downsampled\":3,\"skipped\":{\"decode-array\":1},\"reflated\":0,\"bytesSavedImages\":1322709,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    49.16,
+    44.87,
+    53.45,
+    49.16
+   ],
+   "psnr96min": 44.87,
+   "psnr200": [
+    43.56,
+    41.25,
+    44.78,
+    43.56
+   ],
+   "psnr200min": 41.25
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 263169,
+  "outSize": 122332,
+  "ratio": 0.4648,
+  "initMs": 1928,
+  "runMs": 484,
+  "maxRssMB": 121,
+  "outPath": "out/optimized.imgpass.strong.pdf",
+  "log": "{\"images\":8,\"recompressed\":8,\"downsampled\":8,\"skipped\":{},\"reflated\":0,\"bytesSavedImages\":149988,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    41.99,
+    42.34,
+    40.81,
+    41.99
+   ],
+   "psnr96min": 40.81,
+   "psnr200": [
+    40.51,
+    40.98,
+    39.64,
+    40.96
+   ],
+   "psnr200min": 39.64
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "imgpass",
+  "variant": "strong",
+  "inSize": 5253277,
+  "outSize": 3397064,
+  "ratio": 0.6467,
+  "initMs": 1920,
+  "runMs": 523,
+  "maxRssMB": 135,
+  "outPath": "out/edge.imgpass.strong.pdf",
+  "log": "{\"images\":9,\"recompressed\":3,\"downsampled\":3,\"skipped\":{\"cs-/DeviceCMYK\":1,\"cs-/Indexed\":1,\"bpc-1\":1,\"imagemask\":1,\"decode-array\":1,\"bpc-16\":1},\"reflated\":0,\"bytesSavedImages\":1854934,\"noGain\":false}",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    40.95,
+    40.73
+   ],
+   "psnr96min": 40.73,
+   "psnr200": [
+    99,
+    99,
+    38.97,
+    39.19
+   ],
+   "psnr200min": 38.97
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 99739,
+  "outSize": 63503,
+  "ratio": 0.6367,
+  "initMs": 85,
+  "runMs": 227,
+  "maxRssMB": 87,
+  "outPath": "out/text.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 6122400,
+  "outSize": 6120540,
+  "ratio": 0.9997,
+  "initMs": 134,
+  "runMs": 209,
+  "maxRssMB": 115,
+  "outPath": "out/photos.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 7374953,
+  "outSize": 7373633,
+  "ratio": 0.9998,
+  "initMs": 53,
+  "runMs": 52,
+  "maxRssMB": 123,
+  "outPath": "out/png.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 12462628,
+  "outSize": 12460850,
+  "ratio": 0.9999,
+  "initMs": 53,
+  "runMs": 64,
+  "maxRssMB": 147,
+  "outPath": "out/scan.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 1414927,
+  "outSize": 1400461,
+  "ratio": 0.9898,
+  "initMs": 56,
+  "runMs": 143,
+  "maxRssMB": 90,
+  "outPath": "out/mixed.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 263169,
+  "outSize": 263310,
+  "ratio": 1.0005,
+  "initMs": 51,
+  "runMs": 73,
+  "maxRssMB": 87,
+  "outPath": "out/optimized.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "mupdf",
+  "variant": "gc",
+  "inSize": 5253277,
+  "outSize": 5251025,
+  "ratio": 0.9996,
+  "initMs": 85,
+  "runMs": 94,
+  "maxRssMB": 111,
+  "outPath": "out/edge.mupdf.gc.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 99739,
+  "outSize": 61764,
+  "ratio": 0.6193,
+  "initMs": 51,
+  "runMs": 184,
+  "maxRssMB": 85,
+  "outPath": "out/text.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 6122400,
+  "outSize": 6120380,
+  "ratio": 0.9997,
+  "initMs": 299,
+  "runMs": 78,
+  "maxRssMB": 110,
+  "outPath": "out/photos.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 7374953,
+  "outSize": 7373481,
+  "ratio": 0.9998,
+  "initMs": 67,
+  "runMs": 127,
+  "maxRssMB": 122,
+  "outPath": "out/png.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 12462628,
+  "outSize": 12460794,
+  "ratio": 0.9999,
+  "initMs": 84,
+  "runMs": 62,
+  "maxRssMB": 150,
+  "outPath": "out/scan.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 1414927,
+  "outSize": 1398027,
+  "ratio": 0.9881,
+  "initMs": 46,
+  "runMs": 112,
+  "maxRssMB": 87,
+  "outPath": "out/mixed.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 263169,
+  "outSize": 262713,
+  "ratio": 0.9983,
+  "initMs": 63,
+  "runMs": 203,
+  "maxRssMB": 87,
+  "outPath": "out/optimized.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "mupdf",
+  "variant": "gc-clean",
+  "inSize": 5253277,
+  "outSize": 5250457,
+  "ratio": 0.9995,
+  "initMs": 53,
+  "runMs": 53,
+  "maxRssMB": 107,
+  "outPath": "out/edge.mupdf.gc-clean.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 99739,
+  "outSize": 62272,
+  "ratio": 0.6243,
+  "initMs": 41,
+  "runMs": 392,
+  "maxRssMB": 66,
+  "outPath": "out/text.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 6122400,
+  "outSize": 6120284,
+  "ratio": 0.9997,
+  "initMs": 25,
+  "runMs": 85,
+  "maxRssMB": 121,
+  "outPath": "out/photos.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 7374953,
+  "outSize": 7262433,
+  "ratio": 0.9847,
+  "initMs": 33,
+  "runMs": 2839,
+  "maxRssMB": 118,
+  "outPath": "out/png.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 12462628,
+  "outSize": 12460649,
+  "ratio": 0.9998,
+  "initMs": 28,
+  "runMs": 134,
+  "maxRssMB": 161,
+  "outPath": "out/scan.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 1414927,
+  "outSize": 1395941,
+  "ratio": 0.9866,
+  "initMs": 24,
+  "runMs": 93,
+  "maxRssMB": 72,
+  "outPath": "out/mixed.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 263169,
+  "outSize": 262909,
+  "ratio": 0.999,
+  "initMs": 24,
+  "runMs": 61,
+  "maxRssMB": 66,
+  "outPath": "out/optimized.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "qpdf-nes",
+  "variant": "objstm",
+  "inSize": 5253277,
+  "outSize": 6127135,
+  "ratio": 1.1663,
+  "initMs": 24,
+  "runMs": 1635,
+  "maxRssMB": 105,
+  "outPath": "out/edge.qpdf-nes.objstm.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 99739,
+  "outSize": 62272,
+  "ratio": 0.6243,
+  "initMs": 23,
+  "runMs": 127,
+  "maxRssMB": 66,
+  "outPath": "out/text.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 6122400,
+  "outSize": 6120284,
+  "ratio": 0.9997,
+  "initMs": 24,
+  "runMs": 88,
+  "maxRssMB": 121,
+  "outPath": "out/photos.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 7374953,
+  "outSize": 1356971,
+  "ratio": 0.184,
+  "initMs": 24,
+  "runMs": 1346,
+  "maxRssMB": 114,
+  "outPath": "out/png.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    47.94,
+    47.88,
+    45.74,
+    50.2
+   ],
+   "psnr96min": 45.74,
+   "psnr200": [
+    49.71,
+    49.55,
+    40.49,
+    47.2
+   ],
+   "psnr200min": 40.49
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 12462628,
+  "outSize": 12460649,
+  "ratio": 0.9998,
+  "initMs": 24,
+  "runMs": 115,
+  "maxRssMB": 164,
+  "outPath": "out/scan.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 1414927,
+  "outSize": 1395941,
+  "ratio": 0.9866,
+  "initMs": 28,
+  "runMs": 278,
+  "maxRssMB": 73,
+  "outPath": "out/mixed.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 263169,
+  "outSize": 262909,
+  "ratio": 0.999,
+  "initMs": 26,
+  "runMs": 73,
+  "maxRssMB": 67,
+  "outPath": "out/optimized.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr96min": 99,
+   "psnr200": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "psnr200min": 99
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "qpdf-nes",
+  "variant": "optimize-images",
+  "inSize": 5253277,
+  "outSize": 1765686,
+  "ratio": 0.3361,
+  "initMs": 24,
+  "runMs": 1156,
+  "maxRssMB": 90,
+  "outPath": "out/edge.qpdf-nes.optimize-images.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    57.37,
+    99,
+    50.38,
+    99
+   ],
+   "psnr96min": 50.38,
+   "psnr200": [
+    53.74,
+    99,
+    47.29,
+    99
+   ],
+   "psnr200min": 47.29
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 99739,
+  "outSize": 40026,
+  "ratio": 0.4013,
+  "initMs": 49,
+  "runMs": 1729,
+  "maxRssMB": 123,
+  "outPath": "out/text.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    83.17,
+    83,
+    83.01,
+    82.95
+   ],
+   "psnr96min": 82.95,
+   "psnr200": [
+    82.97,
+    82.8,
+    82.82,
+    82.87
+   ],
+   "psnr200min": 82.8
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 6122400,
+  "outSize": 1097178,
+  "ratio": 0.1792,
+  "initMs": 47,
+  "runMs": 3270,
+  "maxRssMB": 148,
+  "outPath": "out/photos.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    41.27,
+    41.59,
+    41.48,
+    42.15
+   ],
+   "psnr96min": 41.27,
+   "psnr200": [
+    38.45,
+    39.07,
+    38.76,
+    39.17
+   ],
+   "psnr200min": 38.45
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 7374953,
+  "outSize": 469285,
+  "ratio": 0.0636,
+  "initMs": 51,
+  "runMs": 1144,
+  "maxRssMB": 147,
+  "outPath": "out/png.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    31.08,
+    31.07,
+    25.91,
+    41.63
+   ],
+   "psnr96min": 25.91,
+   "psnr200": [
+    24.72,
+    24.73,
+    21.85,
+    38.73
+   ],
+   "psnr200min": 21.85
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 12462628,
+  "outSize": 1068438,
+  "ratio": 0.0857,
+  "initMs": 61,
+  "runMs": 1286,
+  "maxRssMB": 160,
+  "outPath": "out/scan.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    17.53,
+    17.52,
+    17.51,
+    17.53
+   ],
+   "psnr96min": 17.51,
+   "psnr200": [
+    13.78,
+    13.77,
+    13.74,
+    13.75
+   ],
+   "psnr200min": 13.74
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 1414927,
+  "outSize": 542338,
+  "ratio": 0.3833,
+  "initMs": 48,
+  "runMs": 3836,
+  "maxRssMB": 136,
+  "outPath": "out/mixed.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": false,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": false,
+   "psnr96": [
+    38.06,
+    38.36,
+    38.54,
+    38.06
+   ],
+   "psnr96min": 38.06,
+   "psnr200": [
+    35.92,
+    36.25,
+    36.55,
+    35.92
+   ],
+   "psnr200min": 35.92
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 263169,
+  "outSize": 264739,
+  "ratio": 1.006,
+  "initMs": 56,
+  "runMs": 1071,
+  "maxRssMB": 123,
+  "outPath": "out/optimized.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    41.05,
+    41.03,
+    39.38,
+    41.03
+   ],
+   "psnr96min": 39.38,
+   "psnr200": [
+    39.93,
+    39.82,
+    38.2,
+    40.05
+   ],
+   "psnr200min": 38.2
+  }
+ },
+ {
+  "fixture": "edge",
+  "engine": "gs-okathira",
+  "variant": "screen",
+  "inSize": 5253277,
+  "outSize": 118073,
+  "ratio": 0.0225,
+  "initMs": 45,
+  "runMs": 3069,
+  "maxRssMB": 143,
+  "outPath": "out/edge.gs-okathira.screen.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 101,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 5,
+   "pagesOut": 5,
+   "pageGeomSame": true,
+   "psnr96": [
+    32.32,
+    60.52,
+    37.79,
+    36.37
+   ],
+   "psnr96min": 32.32,
+   "psnr200": [
+    28.18,
+    60.56,
+    36.05,
+    34.76
+   ],
+   "psnr200min": 28.18
+  }
+ },
+ {
+  "fixture": "text",
+  "engine": "gs-okathira",
+  "variant": "ebook",
+  "inSize": 99739,
+  "outSize": 39748,
+  "ratio": 0.3985,
+  "initMs": 53,
+  "runMs": 1855,
+  "maxRssMB": 123,
+  "outPath": "out/text.gs-okathira.ebook.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 148400,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 30,
+   "pagesOut": 30,
+   "pageGeomSame": true,
+   "psnr96": [
+    83.17,
+    83,
+    83.01,
+    82.95
+   ],
+   "psnr96min": 82.95,
+   "psnr200": [
+    82.97,
+    82.8,
+    82.82,
+    82.87
+   ],
+   "psnr200min": 82.8
+  }
+ },
+ {
+  "fixture": "photos",
+  "engine": "gs-okathira",
+  "variant": "ebook",
+  "inSize": 6122400,
+  "outSize": 3354425,
+  "ratio": 0.5479,
+  "initMs": 81,
+  "runMs": 5314,
+  "maxRssMB": 175,
+  "outPath": "out/photos.gs-okathira.ebook.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 47,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 6,
+   "pagesOut": 6,
+   "pageGeomSame": true,
+   "psnr96": [
+    56.74,
+    56.69,
+    57.24,
+    56.78
+   ],
+   "psnr96min": 56.69,
+   "psnr200": [
+    49.21,
+    49.49,
+    49.91,
+    50.01
+   ],
+   "psnr200min": 49.21
+  }
+ },
+ {
+  "fixture": "png",
+  "engine": "gs-okathira",
+  "variant": "ebook",
+  "inSize": 7374953,
+  "outSize": 1586188,
+  "ratio": 0.2151,
+  "initMs": 48,
+  "runMs": 2585,
+  "maxRssMB": 163,
+  "outPath": "out/png.gs-okathira.ebook.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 23,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 4,
+   "pagesOut": 4,
+   "pageGeomSame": true,
+   "psnr96": [
+    28.25,
+    28.27,
+    33.43,
+    99
+   ],
+   "psnr96min": 28.25,
+   "psnr200": [
+    23.12,
+    23.13,
+    28.98,
+    48.45
+   ],
+   "psnr200min": 23.12
+  }
+ },
+ {
+  "fixture": "scan",
+  "engine": "gs-okathira",
+  "variant": "ebook",
+  "inSize": 12462628,
+  "outSize": 2999902,
+  "ratio": 0.2407,
+  "initMs": 55,
+  "runMs": 1938,
+  "maxRssMB": 189,
+  "outPath": "out/scan.gs-okathira.ebook.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 0,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    37.33,
+    37.35,
+    37.33,
+    37.37
+   ],
+   "psnr96min": 37.33,
+   "psnr200": [
+    27.37,
+    27.4,
+    27.38,
+    27.36
+   ],
+   "psnr200min": 27.36
+  }
+ },
+ {
+  "fixture": "mixed",
+  "engine": "gs-okathira",
+  "variant": "ebook",
+  "inSize": 1414927,
+  "outSize": 598767,
+  "ratio": 0.4232,
+  "initMs": 48,
+  "runMs": 5501,
+  "maxRssMB": 155,
+  "outPath": "out/mixed.gs-okathira.ebook.pdf",
+  "log": "",
+  "verify": {
+   "ok": false,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 54344,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 12,
+   "pagesOut": 12,
+   "pageGeomSame": false,
+   "psnr96": [
+    41.39,
+    41.48,
+    42.87,
+    41.39
+   ],
+   "psnr96min": 41.39,
+   "psnr200": [
+    39.11,
+    39.28,
+    40.54,
+    39.11
+   ],
+   "psnr200min": 39.11
+  }
+ },
+ {
+  "fixture": "optimized",
+  "engine": "gs-okathira",
+  "variant": "ebook",
+  "inSize": 263169,
+  "outSize": 257842,
+  "ratio": 0.9798,
+  "initMs": 51,
+  "runMs": 700,
+  "maxRssMB": 123,
+  "outPath": "out/optimized.gs-okathira.ebook.pdf",
+  "log": "",
+  "verify": {
+   "ok": true,
+   "parse": {
+    "pdfjs": true,
+    "mupdf": true,
+    "pdflib": true
+   },
+   "errs": [],
+   "textLenOrig": 39495,
+   "textSamePdfjs": true,
+   "textSameMupdf": true,
+   "pagesOrig": 8,
+   "pagesOut": 8,
+   "pageGeomSame": true,
+   "psnr96": [
+    80.67,
+    80.58,
+    80.58,
+    80.55
+   ],
+   "psnr96min": 80.55,
+   "psnr200": [
+    80.56,
+    80.46,
+    80.47,
+    80.51
+   ],
+   "psnr200min": 80.46
+  }
+ }
+]
