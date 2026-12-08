@@ -1,12 +1,13 @@
 # Research log
 
+Scope (final, 2026-12-08): **local-only personal Windows 11 app**. Baseline stack fixed by the owner: **Wails + Go + vanilla TypeScript + qpdf**. No Rust / MSVC / .NET installs. Hosting and broad desktop-framework research were cancelled; only targeted validation of the baseline continues.
+
 | File | Status |
 |---|---|
-| 01-existing-solutions.md | Complete (not independently verified) |
-| 02-pdf-engines-wasm.md | Complete; independent verification pending |
-| spikes/compress | Interrupted mid-run by scope change (2026-12-08); scripts + partial `results.json` kept |
-| spikes/orient-merge | Interrupted mid-run by scope change; scripts kept |
+| 01-existing-solutions.md | Complete (old web scope; UX findings still relevant) |
+| 02-pdf-engines-wasm.md | Complete (old web scope; engine/licence findings still relevant; not independently verified) |
+| 03-compress-wasm-results-partial.md | Partial results table of JS/WASM compression engines |
+| spikes/compress, spikes/orient-merge | Scripts from interrupted spikes (fixtures are generated, not committed) |
+| spikes/qpdf-native | Native qpdf 12.4.3 benchmark on the fixtures (`bench.mjs`, `results.json`) |
 
-Scope changed on 2026-12-08 from a hosted client-side web app to a **local-only Windows 11 app**. Hosting/cloud research was cancelled before it started. Reports 01–02 were written under the old scope; engine, licence and UX findings remain relevant.
-
-Spike folders contain scripts only; run `npm install` and the fixture generators to reproduce.
+Key native qpdf findings: spawn ~75–115 ms; structural pass saves ~37% on text PDFs and ~0% on image PDFs; `--optimize-images` re-encodes but does not downsample, so a Go image pass is being validated for Compress.
