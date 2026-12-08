@@ -1,0 +1,31 @@
+{
+  "name": "spike-compress",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@bentopdf/gs-wasm": "^0.1.1",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@jspawn/ghostscript-wasm": "^0.0.2",
+    "@jspawn/qpdf-wasm": "^0.0.2",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/resize": "^2.1.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "@neslinesli93/qpdf-wasm": "^0.3.1",
+    "@okathira/ghostpdl-wasm": "^1.1.0",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "jpeg-js": "^0.4.4",
+    "mupdf": "^1.28.6",
+    "pako": "^3.0.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "qpdf-wasm": "^0.1.0"
+  }
+}
