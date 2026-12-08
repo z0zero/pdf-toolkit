@@ -6,16 +6,14 @@ package main
 // All are inert unless the PDFTK_DEV_* environment variables are set.
 //   PDFTK_DEV_REPORT  file to write JSON reports to (startup timings, bench results)
 //   PDFTK_DEV_FILES   ';'-separated PDF paths injected at UI start (e2e: replaces dialog/drop)
-//   PDFTK_DEV_BENCH   bench mode for the frontend: range | fetch | base64
+//   PDFTK_DEV_BENCH   "transport" or "transport+all": time thumbnails of the first injected file (toolsench)
 //   PDFTK_DEV_QUIT_MS quit this many ms after a report was written
 //   PDFTK_USERDATA    WebView2 user data folder override (see main.go)
-//   PDFTK_QPDF        qpdf.exe override (see app.go)
+//   PDFTK_QPDF        qpdf.exe override (default: <repo root>\qpdf\qpdf.exe, see qpdf.LocateDev)
 
 import (
 	"context"
-	"encoding/base64"
 	"encoding/json"
-	"errors"
 	"net/http"
 	"os"
 	"strconv"
@@ -24,6 +22,8 @@ import (
 	"syscall"
 	"time"
 	"unsafe"
+
+	"pdftoolkit/internal/qpdf"
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
@@ -90,18 +90,8 @@ type Dev struct {
 // devEnv reads a dev-only environment override.
 func devEnv(name string) string { return os.Getenv(name) }
 
-// ReadBase64 returns a whole file as base64. BENCHMARK ONLY (slow path) - see report.
-func (d *Dev) ReadBase64(id string) (string, error) {
-	p, ok := d.app.pathOf(id)
-	if !ok {
-		return "", errors.New("unknown file id")
-	}
-	b, err := os.ReadFile(p)
-	if err != nil {
-		return "", err
-	}
-	return base64.StdEncoding.EncodeToString(b), nil
-}
+// locateQpdf: PDFTK_QPDF, else <repo root>\qpdf\qpdf.exe, else next to the exe.
+func locateQpdf() (string, error) { return qpdf.LocateDev() }
 
 type DevConfig struct {
 	Enabled bool     `json:"enabled"`

@@ -42,7 +42,7 @@ func NewApp() *App { return &App{files: map[string]string{}} }
 
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
-	if bin, err := qpdf.Locate(devEnv("PDFTK_QPDF")); err == nil {
+	if bin, err := locateQpdf(); err == nil {
 		a.qpdf = qpdf.Runner{Bin: bin}
 	} else {
 		runtime.LogError(ctx, err.Error())
