@@ -47,7 +47,16 @@ End-to-end tests against the real app (local only, not in CI; needs qpdf and the
 
 ```powershell
 wails build -ldflags "-s -w" -webview2 error -tags pdftk_dev -o pdftoolkit-dev.exe
-cd frontend; npm run e2e
+cd frontend; npm run e2e     # app.mjs (flows), acceptance.mjs (PLAN section 5 incl. axe), dialog.mjs (native dialog)
+npm run perf                 # UI timings against the PLAN targets; run on an idle machine
+```
+
+No-network check for a full run (TCP table polling plus the Chromium net-log):
+
+```powershell
+$env:PDFTK_NETLOG = "$env:TEMP\pdftk-netlog"
+powershell -File tools\netwatch.ps1 -Command "node e2e/app.mjs" -WorkDir frontend
+node tools\netlog-summary.mjs $env:PDFTK_NETLOG
 ```
 
 ## Package
