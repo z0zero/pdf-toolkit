@@ -1,16 +1,14 @@
 package compress
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
-	"strings"
+
+	"pdftoolkit/internal/qpdf"
 )
 
 // jsonObj is one entry of qpdf JSON v2: either {"value": ...} or {"stream": {"datafile", "dict"}}.
@@ -88,56 +86,27 @@ func (d *document) maskTargets() map[string]bool {
 	return m
 }
 
-type qpdf struct {
-	exe, password string
-	st            *Stats
-}
-
-// run executes qpdf. Exit code 3 (succeeded with warnings) counts as success.
-func (q *qpdf) run(ctx context.Context, args ...string) error {
-	if q.password != "" {
-		args = append([]string{"--password=" + q.password}, args...)
-	}
-	cmd := exec.CommandContext(ctx, q.exe, args...)
-	hideWindow(cmd)
-	var stderr bytes.Buffer
-	cmd.Stderr = &stderr
-	if err := cmd.Start(); err != nil {
-		return err
-	}
-	peak := trackPeak(cmd)
-	err := cmd.Wait()
-	q.st.QpdfPeakMB = max(q.st.QpdfPeakMB, peak())
-	var ee *exec.ExitError
-	if errors.As(err, &ee) && ee.ExitCode() == 3 {
-		return nil
-	}
-	if err != nil {
-		return fmt.Errorf("qpdf: %w: %s", err, firstLine(stderr.String()))
-	}
-	return nil
-}
-
-// dump writes the whole file as JSON v2, with raw (still encoded) stream data as files in dir.
-func (q *qpdf) dump(ctx context.Context, in, dir string) (*document, error) {
+// dump writes the whole file as JSON v2 into dir, with every stream's raw (still encoded)
+// bytes as a file next to it.
+func dump(ctx context.Context, q qpdf.Runner, in, dir string) (*document, string, error) {
 	jf := filepath.Join(dir, "doc.json")
-	err := q.run(ctx, in, "--json-output", "--json-stream-data=file", "--decode-level=none",
-		"--json-stream-prefix="+filepath.ToSlash(filepath.Join(dir, "s")), jf)
+	res, err := q.Run(ctx, filepath.ToSlash(in), "--json-output", "--json-stream-data=file", "--decode-level=none",
+		"--json-stream-prefix="+filepath.ToSlash(filepath.Join(dir, "s")), filepath.ToSlash(jf))
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	raw, err := os.ReadFile(jf)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	var top struct {
 		Qpdf []json.RawMessage `json:"qpdf"`
 	}
 	if err := json.Unmarshal(raw, &top); err != nil || len(top.Qpdf) != 2 {
-		return nil, fmt.Errorf("unexpected qpdf JSON: %v", err)
+		return nil, "", fmt.Errorf("unexpected qpdf output: %v", err)
 	}
 	doc := &document{}
-	return doc, json.Unmarshal(top.Qpdf[1], &doc.objects)
+	return doc, res.Warnings, json.Unmarshal(top.Qpdf[1], &doc.objects)
 }
 
 // writeUpdate writes a qpdf JSON v2 file that holds only the replaced objects.
@@ -147,12 +116,4 @@ func writeUpdate(path string, objs map[string]jsonObj) error {
 		return err
 	}
 	return os.WriteFile(path, b, 0o600)
-}
-
-func firstLine(s string) string {
-	s = strings.TrimSpace(s)
-	if i := strings.IndexAny(s, "\r\n"); i >= 0 {
-		return s[:i]
-	}
-	return s
 }

@@ -25,9 +25,9 @@ A lightweight, local-only PDF tool for personal use on one Windows 11 PC. Fully 
 - One qpdf run produces the output. Links and form fields are kept (colliding field names are renamed by qpdf). Bookmarks/outlines are **not** carried over.
 
 ### Compress
-- One or more files; pick a level; each file is written as a new file.
+- One or more files; pick a level; each file is written as a new file. A batch asks once for an output folder and writes `<name>-compressed.pdf` (numeric suffix if that exists).
 - Text and vector content is never rasterized. Images that are unsafe to re-encode (masks, CMYK, indexed, 1-bit, JPX/JBIG2/CCITT) are left untouched.
-- The result is never larger than the input: if there is no gain the user is told and no worse file is written.
+- The result is never larger than the input: when the gain would be under 2% no file is written and the UI reports the file as already small.
 - Shows size before/after and percentage saved.
 
 ### Rotate
