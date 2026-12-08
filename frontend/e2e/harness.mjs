@@ -12,6 +12,26 @@ export const repo = resolve(here, "..", "..");
 export const fixtures = resolve(process.env.PDFTK_FIXTURES ?? join(repo, "testdata", "fixtures"));
 export const fx = (...p) => join(fixtures, ...p);
 const defaultExe = join(repo, "build", "bin", "pdftoolkit-dev.exe");
+const qpdf = process.env.PDFTK_QPDF ?? join(repo, "qpdf", "qpdf.exe");
+
+/** Runs `qpdf --check`; returns "" when the file is clean, else qpdf's complaint. */
+export function check(path) {
+  try {
+    execFileSync(qpdf, ["--check", path], { stdio: "pipe" });
+    return "";
+  } catch (e) {
+    return String(e.stderr || e.stdout || e.message);
+  }
+}
+
+// PDFTK_NETLOG=<dir>: every app instance writes a Chromium net-log there (tools/netlog-summary.mjs).
+let netlogSeq = 0;
+function netlog() {
+  const dir = process.env.PDFTK_NETLOG;
+  if (!dir) return "";
+  mkdirSync(dir, { recursive: true });
+  return ` --log-net-log="${join(dir, `run-${process.pid}-${++netlogSeq}.json`)}"`;
+}
 
 /**
  * Starts the app. `out` replaces the save / folder dialogs (PDFTK_DEV_OUT).
@@ -26,7 +46,7 @@ export async function launch({ exe = process.env.PDFTK_EXE ?? defaultExe, files 
   const app = spawn(exe, [], {
     env: {
       ...process.env,
-      PDFTK_WEBVIEW2_ARGS: `--remote-debugging-port=${port}`,
+      PDFTK_WEBVIEW2_ARGS: `--remote-debugging-port=${port}${netlog()}`,
       PDFTK_USERDATA: profile,
       PDFTK_DEV_OUT: out,
       PDFTK_DEV_REPORT: join(profile, "report.json"),
@@ -78,20 +98,22 @@ export async function launch({ exe = process.env.PDFTK_EXE ?? defaultExe, files 
 /** Adds files the way the Open dialog or a drop would (real paths go to Go). */
 export const addPaths = (page, paths) => page.evaluate((p) => window.__pdftk.addPaths(p), paths);
 
-/** Page count, per-page "WxH/rotation" as displayed, and text of a PDF on disk. */
+/** Per-page "WxH/rotation" as displayed, text, and per-page link targets ("url" or "dest") of a PDF on disk. */
 export async function readPdf(path, password) {
   const task = getDocument({ data: new Uint8Array(readFileSync(path)), password, verbosity: 0, useSystemFonts: false });
   const doc = await task.promise;
   const pages = [];
+  const links = [];
   let text = "";
   for (let n = 1; n <= doc.numPages; n++) {
     const p = await doc.getPage(n);
     const v = p.getViewport({ scale: 1 });
     pages.push(`${Math.round(v.width)}x${Math.round(v.height)}/${p.rotate}`);
     text += (await p.getTextContent()).items.map((i) => i.str).join(" ") + "\n";
+    links.push((await p.getAnnotations()).filter((x) => x.subtype === "Link").map((x) => x.url ?? "dest"));
   }
   await task.destroy();
-  return { pages, text };
+  return { pages, text, links };
 }
 
 export function test(name, fn) {
@@ -113,6 +135,6 @@ export async function runAll(filter) {
       console.log(`FAIL ${t.name}\n     ${String(e?.stack ?? e).split("\n").slice(0, 6).join("\n     ")}`);
     }
   }
-  console.log(failed ? `\n${failed} of ${tests.length} failed` : `\nall ${tests.length} passed`);
+  console.log(failed ? `\n${failed} of ${todo.length} failed` : `\nall ${todo.length} passed`);
   process.exitCode = failed ? 1 : 0;
 }

@@ -4,6 +4,7 @@ import { OnFileDrop } from "../wailsjs/runtime/runtime";
 import { createCompress } from "./tools/compress";
 import { createMerge } from "./tools/merge";
 import { createRotate } from "./tools/rotate";
+import * as thumbs from "./pdf/thumbs";
 import type { Tool } from "./tools/tool";
 import * as ui from "./ui/shell";
 
@@ -87,12 +88,21 @@ async function bench(mode: string): Promise<void> {
   });
 }
 
+/** e2e: PSNR in dB between the same page of two opened files, rendered at `dpi` (99 = identical). */
+async function psnr(idA: string, idB: string, page: number, dpi: number): Promise<number> {
+  const [a, b] = [await thumbs.pixels(idA, page, dpi), await thumbs.pixels(idB, page, dpi)];
+  if (a.width !== b.width || a.height !== b.height) return -1;
+  let se = 0;
+  for (let i = 0; i < a.data.length; i++) se += (a.data[i] - b.data[i]) ** 2;
+  return se === 0 ? 99 : 10 * Math.log10(65025 / (se / a.data.length));
+}
+
 async function start(): Promise<void> {
   ui.initFooter();
   show("merge");
   const [problem, cfg] = await Promise.all([Health(), Config()]);
   if (problem) ui.notice("error", problem);
-  if (cfg.enabled) (window as any).__pdftk = { addPaths, cspViolations }; // e2e: stands in for the native Open dialog
+  if (cfg.enabled) (window as any).__pdftk = { addPaths, cspViolations, psnr }; // e2e: stands in for the native Open dialog
   // UI ready = first frame after this module ran and layout/paint happened.
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   document.body.dataset.ready = "1";

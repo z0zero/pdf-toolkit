@@ -288,6 +288,20 @@ func (a *App) Cancel() {
 	}
 }
 
+const noWrite = "The file could not be written there (access denied or the file is open in another program)."
+
+// writable reports whether a file can be created in dir. qpdf writes the output itself, so a
+// folder without write access shows up as a qpdf failure, not as os.ErrPermission.
+func writable(dir string) bool {
+	f, err := os.CreateTemp(dir, ".pdftk-probe-*")
+	if err != nil {
+		return false
+	}
+	f.Close()
+	os.Remove(f.Name())
+	return true
+}
+
 // finish maps the outcome of an operation to what the UI shows.
 func finish(ctx context.Context, out string, warnings string, err error) (Result, error) {
 	switch {
@@ -298,7 +312,9 @@ func finish(ctx context.Context, out string, warnings string, err error) (Result
 	case errors.Is(err, pdfops.ErrSameFile), errors.Is(err, compress.ErrSameFile):
 		return Result{}, errors.New("Choose a different file name: the original is never overwritten.")
 	case errors.Is(err, os.ErrPermission):
-		return Result{}, errors.New("The file could not be written there (access denied or the file is open in another program).")
+		return Result{}, errors.New(noWrite)
+	case err != nil && !writable(filepath.Dir(out)):
+		return Result{}, errors.New(noWrite)
 	case err != nil:
 		// The detail (qpdf output, full paths) goes to the log, not into the UI.
 		log.Printf("operation failed: %v", err)

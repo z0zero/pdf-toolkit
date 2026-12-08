@@ -7,9 +7,11 @@
     "build": "node scripts/copy-pdfjs.mjs && tsc && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "node e2e/app.mjs && node e2e/dialog.mjs"
+    "e2e": "node e2e/app.mjs && node e2e/acceptance.mjs && node e2e/dialog.mjs",
+    "perf": "node e2e/perf.mjs"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright-core": "1.65.2",
     "typescript": "^5.6.3",
     "vite": "^7.0.0",

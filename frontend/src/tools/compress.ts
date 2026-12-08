@@ -28,7 +28,7 @@ export function createCompress(changed: () => void): Tool {
     ui.h("thead", {}, ui.h("tr", {},
       ui.h("th", { scope: "col" }, "File"), ui.h("th", { scope: "col", className: "num" }, "Pages"),
       ui.h("th", { scope: "col", className: "num" }, "Original"), ui.h("th", { scope: "col", className: "num" }, "Compressed"),
-      ui.h("th", { scope: "col" }, "Result"), ui.h("th", { scope: "col" }, ui.h("span", { hidden: true }, "Actions")))),
+      ui.h("th", { scope: "col" }, "Result"), ui.h("th", { scope: "col" }, ui.h("span", { className: "sr-only" }, "Actions")))),
     tbody);
   const levels = ui.h("fieldset", { className: "levels" }, ui.h("legend", {}, "Compression level"),
     ...LEVELS.map((l) => ui.h("label", { className: "level" },

@@ -124,7 +124,8 @@ async function pump(): Promise<void> {
   }
 }
 
-async function render(src: Source, id: string, pageNo: number): Promise<string> {
+/** Draws one page; `scale` gets the unscaled page size in points. The caller releases the canvas. */
+async function draw(src: Source, id: string, pageNo: number, scale: (w: number, h: number) => number): Promise<HTMLCanvasElement> {
   src.task ??= pdfjs.getDocument({
     ...COMMON,
     range: new FileRangeTransport(`/pdf/${id}`, src.size),
@@ -137,17 +138,32 @@ async function render(src: Source, id: string, pageNo: number): Promise<string> 
   const page = await doc.getPage(pageNo);
   try {
     const base = page.getViewport({ scale: 1 });
-    const viewport = page.getViewport({ scale: WIDTH / Math.max(base.width, base.height) });
+    const viewport = page.getViewport({ scale: scale(base.width, base.height) });
     const canvas = document.createElement("canvas");
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
     await page.render({ canvas, viewport, intent: "display", annotationMode: pdfjs.AnnotationMode.DISABLE }).promise;
-    const blob = await new Promise<Blob>((res, rej) =>
-      canvas.toBlob((b) => (b ? res(b) : rej(new Error("toBlob failed"))), "image/jpeg", 0.8),
-    );
-    canvas.width = canvas.height = 0; // release the bitmap now; only the small JPEG is kept
-    return URL.createObjectURL(blob);
+    return canvas;
   } finally {
     page.cleanup();
   }
+}
+
+async function render(src: Source, id: string, pageNo: number): Promise<string> {
+  const canvas = await draw(src, id, pageNo, (w, h) => WIDTH / Math.max(w, h));
+  const blob = await new Promise<Blob>((res, rej) =>
+    canvas.toBlob((b) => (b ? res(b) : rej(new Error("toBlob failed"))), "image/jpeg", 0.8),
+  );
+  canvas.width = canvas.height = 0; // release the bitmap now; only the small JPEG is kept
+  return URL.createObjectURL(blob);
+}
+
+/** Raw pixels of a page at `dpi`; used by the end-to-end tests to compare image quality. */
+export async function pixels(id: string, pageNo: number, dpi: number): Promise<ImageData> {
+  const src = sources.get(id);
+  if (!src) throw new Error(`unknown file ${id}`);
+  const canvas = await draw(src, id, pageNo, () => dpi / 72);
+  const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+  canvas.width = canvas.height = 0;
+  return data;
 }
