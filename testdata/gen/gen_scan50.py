@@ -1,5 +1,5 @@
-# Generates fx/scan50.pdf: ~50 MB of DISTINCT A4 300-dpi scanned pages (gray JPEG q85 + colour JPEG q85 4:2:0).
-# Same page model as ../native/gen_fixtures.py (scanreal). Photo pixels come from the scikit-image wheel only.
+# python gen_scan50.py <out dir> [MB]  -> scan50.pdf: ~50 MB of DISTINCT A4 300-dpi scanned pages (gray JPEG q85 + colour JPEG q85 4:2:0).
+# Same page model as gen_fixtures.py (scanreal). Photo pixels come from the scikit-image wheel only.
 import io, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -7,7 +7,7 @@ import pikepdf, skimage
 from pikepdf import Name, Dictionary, Array, Stream
 
 D = os.path.join(os.path.dirname(skimage.__file__), 'data')
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx')
+OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 W, H = 2480, 3508
 font = ImageFont.truetype('C:/Windows/Fonts/times.ttf', 46)
@@ -44,7 +44,7 @@ def text_page(seed, color=False):
     im.paste(ph, (W - 300 - ph.width, 1500))
     return im
 
-target = float(sys.argv[1]) * 1e6 if len(sys.argv) > 1 else 50e6
+target = float(sys.argv[2]) * 1e6 if len(sys.argv) > 2 else 50e6
 pdf = pikepdf.new(); total = 0; n = 0
 while total < target:
     n += 1; color = n % 4 == 0

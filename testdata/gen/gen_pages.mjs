@@ -1,17 +1,17 @@
-// Generates all fixture PDFs into ./fx  (uses pdf-lib 1.17.1; encryption via @cantoo/pdf-lib + qpdf-wasm)
+// node gen_pages.mjs <out dir> <qpdf.exe> [--large]  -> merge/rotate fixtures
+// (pdf-lib 1.17.1; encrypted variants via @cantoo/pdf-lib and native qpdf; --large adds text2000.pdf)
 import { PDFDocument, StandardFonts, rgb, degrees, PDFName, PDFString, PDFArray, PDFNumber, PDFHexString,
   pushGraphicsState, popGraphicsState, concatTransformationMatrix } from 'pdf-lib';
 import * as cantoo from '@cantoo/pdf-lib';
 import { createCanvas } from '@napi-rs/canvas';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const fx = path.join(here, 'fx');
+const fx = path.resolve(process.argv[2]);
+const QPDF = path.resolve(process.argv[3]);
 fs.mkdirSync(fx, { recursive: true });
-fs.mkdirSync(path.join(here, 'out'), { recursive: true });
 const save = async (doc, name, opts) => { const b = await doc.save(opts); fs.writeFileSync(path.join(fx, name), b); console.log(name, b.length); return b; };
 
 // Draw standard content in *visual* coordinates. box = [x0,y0,w,h] of the visible box in user space, rot = /Rotate.
@@ -160,7 +160,7 @@ await annotsDoc('annots2.pdf', 'Bob', 'annotsB');
   await save(d, 'shared.pdf');
 }
 // 11. big: 200 pages, each with its own noise JPEG  (target ~30-40MB)
-if (!process.argv.includes('--nobig')) {
+{
   const d = await PDFDocument.create(); const f = await d.embedFont(StandardFonts.Helvetica);
   for (let i = 1; i <= 200; i++) {
     const img = await d.embedJpg(noiseJpeg(560, 560, 80));
@@ -168,26 +168,24 @@ if (!process.argv.includes('--nobig')) {
   }
   await save(d, 'big.pdf');
 }
-// 12. encrypted via @cantoo/pdf-lib encrypt()
+// 12. encrypted via @cantoo/pdf-lib encrypt(), from a4-portrait.pdf
 for (const [name, opts] of [['enc-owner-cantoo.pdf', { ownerPassword: 'owner-pw', permissions: { printing: 'highResolution', copying: false, modifying: false } }],
   ['enc-user-cantoo.pdf', { userPassword: 'user-pw', ownerPassword: 'owner-pw', permissions: {} }]]) {
-  try {
-    const d = await cantoo.PDFDocument.create(); const f = await d.embedFont(cantoo.StandardFonts.Helvetica);
-    for (let i = 1; i <= 2; i++) drawStd(d.addPage(A4), f, `enc-${i}`);
-    d.encrypt(opts);
-    await save(d, name);
-  } catch (e) { console.log(name, 'FAILED', e.message); }
+  const d = await cantoo.PDFDocument.load(fs.readFileSync(path.join(fx, 'a4-portrait.pdf')));
+  d.encrypt(opts);
+  await save(d, name);
 }
-// 13. encrypted via qpdf-wasm (AES-256, R6), from a4-portrait.pdf
-try {
-  const { default: createModule } = await import('@neslinesli93/qpdf-wasm');
-  const wasmPath = path.join(here, 'node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm');
-  for (const [name, user, owner, bits] of [['enc-owner-qpdf-aes256.pdf', '', 'owner-pw', '256'], ['enc-user-qpdf-aes256.pdf', 'user-pw', 'owner-pw', '256'], ['enc-owner-qpdf-rc4-128.pdf', '', 'owner-pw', '128']]) {
-    const qpdf = await createModule({ locateFile: () => wasmPath, noInitialRun: true, print: () => { }, printErr: (s) => console.log('qpdf:', s) });
-    qpdf.FS.writeFile('/in.pdf', fs.readFileSync(path.join(fx, 'a4-portrait.pdf')));
-    const args = bits === '256' ? ['--encrypt', user, owner, '256', '--modify=none', '--', '/in.pdf', '/out.pdf']
-      : ['--allow-weak-crypto', '--encrypt', user, owner, '128', '--use-aes=n', '--modify=none', '--', '/in.pdf', '/out.pdf'];
-    const rc = qpdf.callMain(args);
-    const out = qpdf.FS.readFile('/out.pdf'); fs.writeFileSync(path.join(fx, name), out); console.log(name, out.length, 'rc', rc);
-  }
-} catch (e) { console.log('qpdf-wasm FAILED', e.message); }
+// 13. encrypted with native qpdf (AES-256 R6 and RC4-128), from a4-portrait.pdf
+for (const [name, user, owner, bits] of [['enc-owner-qpdf-aes256.pdf', '', 'owner-pw', '256'], ['enc-user-qpdf-aes256.pdf', 'user-pw', 'owner-pw', '256'], ['enc-owner-qpdf-rc4-128.pdf', '', 'owner-pw', '128']]) {
+  const io = [path.join(fx, 'a4-portrait.pdf'), path.join(fx, name)];
+  const args = bits === '256' ? ['--encrypt', user, owner, '256', '--modify=none', '--', ...io]
+    : ['--allow-weak-crypto', '--encrypt', user, owner, '128', '--use-aes=n', '--modify=none', '--', ...io];
+  execFileSync(QPDF, args, { stdio: 'inherit' });
+  console.log(name, fs.statSync(io[1]).size);
+}
+// 14. text-heavy / many-object file: 2000 pages, ~60 lines each, no object streams (many small objects)
+if (process.argv.includes('--large')) {
+  const d = await PDFDocument.create(); const f = await d.embedFont(StandardFonts.Helvetica);
+  for (let i = 0; i < 2000; i++) { const p = d.addPage(A4); for (let l = 0; l < 60; l++) p.drawText(`Page ${i + 1} line ${l + 1}: lorem ipsum dolor sit amet ${Math.random().toString(36).slice(2)} ${Math.random().toString(36).slice(2)}`, { x: 40, y: 800 - l * 13, size: 9, font: f }); }
+  await save(d, 'text2000.pdf', { useObjectStreams: false });
+}

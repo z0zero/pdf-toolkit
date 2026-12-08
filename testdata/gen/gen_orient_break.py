@@ -1,5 +1,8 @@
+# python gen_orient_break.py <out dir>  -> pat.pdf, strayq.pdf, rotcrop.pdf (hand-written objects)
+# Reviewer break-it fixtures for rotate/merge (docs/research/05-validate-orient-merge-review.md).
 import zlib, sys, os
 out = sys.argv[1]
+os.makedirs(out, exist_ok=True)
 def pdf(objs, path):
     # objs: dict num -> bytes (full object body) ; root is 1
     b = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n"); offs = {}

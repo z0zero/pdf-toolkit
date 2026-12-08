@@ -1,12 +1,14 @@
-# Reviewer fixtures (not used by the author). Run with scratchpad\native\venv python.
-import io, os, zlib
+# python gen_break.py <out dir>  -> a_reuse.pdf, b_rotcrop.pdf, c_variants.pdf, d_screenshot.pdf
+# Reviewer break-it fixtures for the compress image pass (docs/research/04-validate-compress-review.md).
+import io, os, sys, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import pikepdf, skimage
 from pikepdf import Name, Dictionary, Array, Stream, String
 
 D = os.path.join(os.path.dirname(skimage.__file__), 'data')
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx')
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
 FL = Name.FlateDecode
 
 

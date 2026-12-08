@@ -1,0 +1,14 @@
+{
+  "name": "pdftoolkit-fixture-generators",
+  "private": true,
+  "type": "module",
+  "description": "Dependencies of gen_compress.mjs and gen_pages.mjs (fixture generation only; not part of the app)",
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "@jsquash/jpeg": "1.6.0",
+    "@napi-rs/canvas": "1.2.1",
+    "@pdf-lib/fontkit": "1.1.1",
+    "pako": "3.0.3",
+    "pdf-lib": "1.17.1"
+  }
+}

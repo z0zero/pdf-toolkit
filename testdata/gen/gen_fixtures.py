@@ -1,4 +1,4 @@
-# Generates two more realistic fixtures into ../spike-compress/fixtures : realphoto.pdf, scanreal.pdf
+# python gen_fixtures.py <out dir>  -> realphoto.pdf, scanreal.pdf (more realistic compress fixtures)
 # Real photographic pixels come ONLY from files physically inside the scikit-image wheel (skimage/data/*.png|jpg) - no downloads.
 import io, os, sys
 import numpy as np
@@ -7,7 +7,8 @@ import pikepdf, skimage
 from pikepdf import Name, Dictionary, Array, Stream
 
 D = os.path.join(os.path.dirname(skimage.__file__), 'data')
-OUT = os.path.join(os.path.dirname(__file__), '..', 'spike-compress', 'fixtures')
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(42)
 
 def load(name, scale=1, noise=0.0):

@@ -1,17 +1,17 @@
-# Generates fx/cases.pdf: code paths of the Go image pass that the shared fixtures do not exercise.
+# python gen_cases.py <out dir>  -> cases.pdf: code paths of the Go image pass that the shared fixtures do not exercise.
 # p1 Flate RGB + PNG predictor 15 (row filters 0..4 cycling)   p2 Flate gray + TIFF predictor 2
 # p3 image inside a Form XObject (form /Matrix scales it)       p4 photo with soft /SMask on a coloured page
 # p5 ICCBased N=3 JPEG                                          p6 same image drawn small and large (max must win)
 # p7 /UserUnit 2 page                                           p8 image only in /Resources, never drawn (fallback)
 # p9 rotated placement (cm with rotation)                       p10 SMask with /Matte (must be skipped)
-import io, os, zlib
+import io, os, sys, zlib
 import numpy as np
 from PIL import Image, ImageCms
 import pikepdf, skimage
 from pikepdf import Name, Dictionary, Array, Stream
 
 D = os.path.join(os.path.dirname(skimage.__file__), 'data')
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fx')
+OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 pdf = pikepdf.new()
 

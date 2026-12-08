@@ -1,4 +1,4 @@
-// Generates fixture PDFs into ./fixtures. Run: node gen-fixtures.mjs
+// node gen_compress.mjs <out dir> [name]  -> text, photos, photos300, png, scan, mixed, optimized, edge (.pdf)
 import { PDFDocument, PDFName, PDFNumber, PDFArray, PDFRawStream, rgb, degrees } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import { createCanvas } from '@napi-rs/canvas';
@@ -6,7 +6,8 @@ import * as pako from 'pako';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { encodeJpeg } from './lib/codecs.mjs';
 
-mkdirSync('fixtures', { recursive: true });
+const OUT = process.argv[2];
+mkdirSync(OUT, { recursive: true });
 const FONT = readFileSync('C:/Windows/Fonts/arial.ttf'); // local system font, fixture only
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -101,8 +102,8 @@ function textPage(doc, font, n, extra = '') {
   while (y > 60) { p.drawText(`${n}.${i++} ${LOREM}`.slice(0, 98), { x: 50, y, size: 10.5, font }); y -= 14; }
   return p;
 }
-const ONLY = process.argv[2];
-const save = async (doc, name, opts = { useObjectStreams: false }) => { if (ONLY && ONLY !== name) return; const b = await doc.save(opts); writeFileSync(`fixtures/${name}.pdf`, b); console.log(name, b.length); };
+const ONLY = process.argv[3];
+const save = async (doc, name, opts = { useObjectStreams: false }) => { if (ONLY && ONLY !== name) return; const b = await doc.save(opts); writeFileSync(`${OUT}/${name}.pdf`, b); console.log(name, b.length); };
 
 // 1. text-only, 30 pages, embedded subset TTF
 {
