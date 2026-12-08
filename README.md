@@ -4,7 +4,7 @@ A lightweight, local-only PDF tool for personal use on Windows 11 with three too
 
 Stack: Wails v2.17.1, Go (no cgo), vanilla TypeScript, pdf.js for thumbnails and the bundled qpdf 12.4.3 command line tool. Plan, architecture and acceptance criteria: [docs/PLAN.md](docs/PLAN.md). Evidence: [docs/research](docs/research/).
 
-Status: M1 (foundation). The window, file intake and thumbnails work; the three tools arrive in M2/M3.
+Using the app: [docs/USER-GUIDE.md](docs/USER-GUIDE.md). The portable package (`PDFToolkit.zip`: extract anywhere, run `pdftoolkit.exe`) is attached to the GitHub release.
 
 ## Prerequisites
 
@@ -62,8 +62,11 @@ node tools\netlog-summary.mjs $env:PDFTK_NETLOG
 ## Package
 
 ```powershell
-powershell -File scripts\package.ps1    # -> dist\PDFToolkit\ and dist\PDFToolkit.zip
+powershell -File scripts\package.ps1                              # -> dist\PDFToolkit\ and dist\PDFToolkit.zip
+powershell -File scripts\smoke-package.ps1 -Zip dist\PDFToolkit.zip   # extract to a new folder, one operation per tool
 ```
+
+The package holds the exe, the `qpdf` folder, `USER-GUIDE.txt` and `licenses\` (licence texts of qpdf, pdf.js and every Go module in the exe). The smoke test drives the production exe through Windows UI Automation and the native file dialogs; it needs no test hooks.
 
 ## Layout
 
@@ -71,10 +74,11 @@ powershell -File scripts\package.ps1    # -> dist\PDFToolkit\ and dist\PDFToolki
 |---|---|
 | `main.go`, `app.go`, `devhooks*.go` | Wails window, bound methods, `/pdf/<id>` Range handler; dev/e2e hooks behind `-tags pdftk_dev` |
 | `internal/qpdf` | qpdf runner; `internal/testenv` locates qpdf and fixtures for tests |
+| `internal/pdfops`, `internal/compress` | inspect / merge / rotate through qpdf; image pass for Compress (stdlib only) |
 | `frontend/` | vanilla TypeScript UI, Vitest tests, e2e scripts |
-| `scripts/` | `fetch-qpdf`, `gen-fixtures`, `check`, `package` |
+| `scripts/` | `fetch-qpdf`, `gen-fixtures`, `check`, `package`, `smoke-package` |
 | `testdata/gen` | fixture generators (Python and Node; see `scripts\gen-fixtures.ps1`) |
-| `tools/` | measurement helpers for the M4 performance and no-network checks (`bench`, `observe.ps1`, `netlog-summary.mjs`) |
+| `tools/` | measurement helpers for the performance and no-network checks (`bench`, `observe.ps1`, `netwatch.ps1`, `netlog-summary.mjs`) |
 | `third_party/go-webview2` | go-webview2 v1.0.22 plus a 3-file overlay ([third_party/README.md](third_party/README.md)) |
 
 Third-party licences: [LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md).

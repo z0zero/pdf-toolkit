@@ -12,5 +12,5 @@ PDF Toolkit ships with, or links against, the following components. Each remains
 Notes:
 
 - The qpdf release zip also contains the Microsoft Visual C++ runtime DLLs (`msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`), which are copied next to `qpdf.exe` and are covered by Microsoft's redistribution terms for the Visual C++ runtime.
-- Wails pulls in further Go modules (see `go.mod`), and pdf.js bundles CMaps, standard fonts and wasm decoders that carry their own notices inside `pdfjs-dist`. The full licence texts must accompany the portable package; assembling them is part of the packaging milestone (M5).
+- Wails pulls in further Go modules (see `go.mod`), and pdf.js bundles CMaps, standard fonts and wasm decoders that carry their own notices inside `pdfjs-dist`. `scripts\package.ps1` copies the licence texts of qpdf, pdf.js (including CMaps, fonts and wasm decoders), Go and every Go module compiled into the exe into the `licenses` folder of the portable package.
 - The packages in `testdata/gen/package.json` and `testdata/gen/requirements.txt` are used only to generate test fixtures and are not part of the app.

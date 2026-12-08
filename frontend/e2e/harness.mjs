@@ -33,9 +33,16 @@ function netlog() {
   return ` --log-net-log="${join(dir, `run-${process.pid}-${++netlogSeq}.json`)}"`;
 }
 
+/** Answers a native Open / Save dialog of the app (see filedialog.ps1). Returns the script's output. */
+export function fileDialog(pid, title, text) {
+  return execFileSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(here, "filedialog.ps1"),
+    "-ProcessId", String(pid), "-Title", title, "-Text", text], { encoding: "utf8" }).trim();
+}
+
 /**
  * Starts the app. `out` replaces the save / folder dialogs (PDFTK_DEV_OUT).
- * Returns { page, out, close }.
+ * Needs the dev build: the production exe has no test hooks (scripts/smoke-package.ps1 tests it).
+ * Returns { page, out, pid, close }.
  */
 export async function launch({ exe = process.env.PDFTK_EXE ?? defaultExe, files = [], env = {} } = {}) {
   const port = 9333 + Math.floor(Math.random() * 500);
