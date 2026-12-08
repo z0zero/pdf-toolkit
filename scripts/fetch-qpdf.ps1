@@ -16,6 +16,14 @@ $dest = Join-Path (Split-Path -Parent $PSScriptRoot) "qpdf"
 $stamp = Join-Path $dest "SOURCE.txt"
 $want = "qpdf-$Version-msvc64.zip sha256=$Sha256"
 
+function Assert-Hash([string]$path) {
+  $got = (Get-FileHash -Algorithm SHA256 $path).Hash.ToLower()
+  if ($got -ne $Sha256) { throw "SHA-256 mismatch for ${path}: got $got, want $Sha256" }
+}
+
+# A supplied zip is always verified, even when nothing needs extracting.
+if ($FromZip) { Assert-Hash (Resolve-Path $FromZip).Path }
+
 $missing = @($Files | Where-Object { -not (Test-Path (Join-Path $dest $_)) })
 if ($missing.Count -eq 0 -and (Test-Path $stamp) -and ((Get-Content $stamp -Raw).Trim() -eq $want)) {
   Write-Host "qpdf $Version already present in $dest"
@@ -35,8 +43,7 @@ if ($FromZip) {
 }
 
 try {
-  $got = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLower()
-  if ($got -ne $Sha256) { throw "SHA-256 mismatch for ${zip}: got $got, want $Sha256" }
+  Assert-Hash $zip
 
   New-Item -ItemType Directory -Force $dest | Out-Null
   Add-Type -AssemblyName System.IO.Compression.FileSystem

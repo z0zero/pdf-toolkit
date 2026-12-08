@@ -63,7 +63,8 @@ foreach ($f in $files) {
   $checkArgs = @("--check")
   if ($f.Name -like "enc-user-*") { $checkArgs += "--password=user-pw" }
   $checkArgs += $f.FullName
-  & $qpdf @checkArgs 2>$null | Out-Null
+  # stderr is left alone: redirecting it would turn qpdf's messages into terminating errors (PS 5.1).
+  & $qpdf @checkArgs | Out-Null
   $rel = $f.FullName.Substring($Out.Length + 1)
   if ($LASTEXITCODE -eq 0) { $state = "ok" } elseif ($LASTEXITCODE -eq 3) { $state = "ok (qpdf warnings)" } else { $state = "FAILED (exit $LASTEXITCODE)"; $failed += $rel }
   Write-Host ("{0,12:N0}  {1,-36} qpdf --check: {2}" -f $f.Length, $rel, $state)
