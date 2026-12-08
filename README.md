@@ -43,11 +43,11 @@ powershell -File scripts\check.ps1    # gofmt, go vet, go test, tsc --noEmit, vi
 
 Needs `frontend\dist` (`npm run build` in `frontend`, or any `wails build`). Tests that need qpdf or fixtures skip with a message when those are missing. Fixtures are found through `PDFTK_FIXTURES`, default `testdata\fixtures`. CI (`.github\workflows\ci.yml`) runs the same script on `windows-latest`.
 
-End-to-end smoke test against the real app (local only, not in CI):
+End-to-end tests against the real app (local only, not in CI; needs qpdf and the fixtures):
 
 ```powershell
 wails build -ldflags "-s -w" -webview2 error -tags pdftk_dev -o pdftoolkit-dev.exe
-cd frontend; node e2e\smoke.mjs
+cd frontend; npm run e2e
 ```
 
 ## Package

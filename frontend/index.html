@@ -8,20 +8,37 @@
 </head>
 <body>
 <header>
-    <nav role="tablist">
-        <button role="tab" data-tab="merge" aria-selected="true">Merge</button>
-        <button role="tab" data-tab="compress" aria-selected="false">Compress</button>
-        <button role="tab" data-tab="rotate" aria-selected="false">Rotate</button>
-    </nav>
-    <button id="open">Add PDFs...</button>
+    <span class="brand">PDF Toolkit</span>
+    <div class="tabs" role="tablist" aria-label="Tool">
+        <button role="tab" id="tab-merge" data-tool="merge" aria-controls="panel" aria-selected="true">Merge</button>
+        <button role="tab" id="tab-compress" data-tool="compress" aria-controls="panel" aria-selected="false" tabindex="-1">Compress</button>
+        <button role="tab" id="tab-rotate" data-tool="rotate" aria-controls="panel" aria-selected="false" tabindex="-1">Rotate</button>
+    </div>
+    <span class="offline">Files stay on this PC</span>
 </header>
-<main>
-    <h1 id="title">Merge PDF</h1>
-    <div id="drop" class="drop">Drop PDF files here or use "Add PDFs..."</div>
-    <ul id="files"></ul>
-    <div id="grid" class="grid"></div>
+<main id="main">
+    <div id="notices" aria-live="assertive"></div>
+    <div id="panel" role="tabpanel" aria-labelledby="tab-merge"></div>
 </main>
-<footer id="status">starting</footer>
+<footer>
+    <span id="status" class="status" role="status"></span>
+    <progress id="progress" hidden></progress>
+    <button id="cancel" class="btn" hidden>Cancel</button>
+    <button id="primary" class="btn primary" disabled></button>
+</footer>
+<dialog id="pw" aria-labelledby="pw-title">
+    <form method="dialog">
+        <h2 id="pw-title">Password required</h2>
+        <p id="pw-file" class="hint"></p>
+        <label for="pw-input">Password</label>
+        <input id="pw-input" type="password" autocomplete="off" spellcheck="false"/>
+        <p id="pw-error" class="note" role="alert"></p>
+        <div class="row">
+            <button id="pw-skip" class="btn" type="button">Skip this file</button>
+            <button class="btn primary" value="ok">Unlock</button>
+        </div>
+    </form>
+</dialog>
 <script src="./src/main.ts" type="module"></script>
 </body>
 </html>

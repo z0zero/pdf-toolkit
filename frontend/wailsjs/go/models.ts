@@ -147,10 +147,10 @@ export namespace main {
 	}
 	export class FileInfo {
 	    id: string;
-	    path: string;
 	    name: string;
 	    size: number;
-	    pages: number;
+	    pages: pdfops.Page[];
+	    needsPassword: boolean;
 	    error?: string;
 	
 	    static createFrom(source: any = {}) {
@@ -160,11 +160,65 @@ export namespace main {
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.id = source["id"];
-	        this.path = source["path"];
 	        this.name = source["name"];
 	        this.size = source["size"];
-	        this.pages = source["pages"];
+	        this.pages = this.convertValues(source["pages"], pdfops.Page);
+	        this.needsPassword = source["needsPassword"];
 	        this.error = source["error"];
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	export class PageRef {
+	    id: string;
+	    page: number;
+	    rotate: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new PageRef(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.page = source["page"];
+	        this.rotate = source["rotate"];
+	    }
+	}
+	export class Result {
+	    path: string;
+	    inSize: number;
+	    outSize: number;
+	    mode: string;
+	    warnings: string[];
+	
+	    static createFrom(source: any = {}) {
+	        return new Result(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.path = source["path"];
+	        this.inSize = source["inSize"];
+	        this.outSize = source["outSize"];
+	        this.mode = source["mode"];
+	        this.warnings = source["warnings"];
 	    }
 	}
 
@@ -237,6 +291,31 @@ export namespace net {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.IP = source["IP"];
 	        this.Mask = source["Mask"];
+	    }
+	}
+
+}
+
+export namespace pdfops {
+	
+	export class Page {
+	    n: number;
+	    width: number;
+	    height: number;
+	    rotate: number;
+	    orient: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Page(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.n = source["n"];
+	        this.width = source["width"];
+	        this.height = source["height"];
+	        this.rotate = source["rotate"];
+	        this.orient = source["orient"];
 	    }
 	}
 

@@ -7,7 +7,7 @@
     "build": "node scripts/copy-pdfjs.mjs && tsc && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "node e2e/smoke.mjs"
+    "e2e": "node e2e/app.mjs && node e2e/dialog.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2",
